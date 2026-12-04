@@ -1,0 +1,38 @@
+name: Sync LeetCode submissions
+
+on:
+  schedule:
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: leetcode-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check two-day schedule
+        id: cadence
+        if: github.event_name == 'schedule'
+        shell: bash
+        run: |
+          day_number=$(( $(date -u +%s) / 86400 ))
+          if (( day_number % 2 == 0 )); then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Sync accepted solutions
+        if: github.event_name == 'workflow_dispatch' || steps.cadence.outputs.run == 'true'
+        uses: joshcai/leetcode-sync@6749b872e89b3c10d213a6e599a7424584c1fa10
+        with:
+          github-token: ${{ github.token }}
+          leetcode-csrf-token: ${{ secrets.LEET_CSR }}
+          leetcode-session: ${{ secrets.LEET_SESSION }}
+          commit-header: "[LeetCode Sync]"
