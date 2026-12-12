@@ -6,10 +6,9 @@ Accepted LeetCode submissions synced to GitHub with a scheduled GitHub Actions w
 
 - One directory per problem, named with its LeetCode number and title
 - A problem README and the submitted solution in its original language
-- Solutions in Java, JavaScript, and SQL
-- New accepted submissions synced automatically about every 48 hours
+- Solutions in Java, JavaScript, and SQL,...
+- New accepted submissions synced automatically about every 24 hours
 
-The workflow also supports manual runs from the repository's **Actions** tab. It uses the `LEET_CSR` and `LEET_SESSION` repository secrets; secret values are never stored in this repository.
 
 ## Browse solutions
 
