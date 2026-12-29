@@ -1,21 +1,14 @@
 class Solution {
     public boolean isAnagram(String s, String t) {
-        if(s.length()!= t.length()){
-            return false;
-        }
-        Map<Character,Integer>counter = new HashMap<>();
+        if(s.length()!=t.length()) return false;
 
-        for(int i =0;i<s.length();i++){
-            char ch =s.charAt(i);
-            counter.put(ch,counter.getOrDefault(ch,0)+1);
-
+        int[] fix= new int[26];
+        for(int i=0;i<s.length();i++){
+            fix[s.charAt(i)-'a']++;
+            fix[t.charAt(i)-'a']--;
         }
-        for(int i=0;i<t.length();i++){
-            char ch=t.charAt(i);
-            if(!counter.containsKey(ch)||counter.get(ch)==0){
-                return false;
-            }
-            counter.put(ch,counter.get(ch)-1);
+        for(int c: fix){
+            if(c!=0) return false;
         }
         return true;
     }
